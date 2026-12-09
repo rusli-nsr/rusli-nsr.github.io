@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RUSLI.NSR</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;max-width:100%;overflow-x:hidden !important}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#F6F9F8;color:#475569;overflow-x:hidden;line-height:1.65;animation:bodyFade 18s ease infinite;position:relative}
+@keyframes bodyFade{0%,100%{background:#F6F9F8}25%{background:#EFFAF5}50%{background:#FFF8EE}75%{background:#F6F9F8}}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-family:inherit;transition:all .3s ease;border:none;max-width:100%}
+button:active{transform:scale(.96)}
+.reveal{opacity:0;transform:translateY(28px);transition:all .8s ease}
+.reveal.show{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-28px);transition:all .8s ease}
+.reveal-left.show{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(28px);transition:all .8s ease}
+.reveal-right.show{opacity:1;transform:translateX(0)}
+.reveal-zoom{opacity:0;transform:scale(.94);transition:all .8s ease}
+.reveal-zoom.show{opacity:1;transform:translateY(0) scale(1)}
+nav{position:fixed;top:0;left:0;right:0;z-index:99;background:linear-gradient(180deg,#EAF6EC,#DDEEDD);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 6px 0 #BFD9C3,0 12px 24px rgba(0,0,0,.12);border-bottom:2px solid #A8CDB0;width:100%;max-width:100%}
+.logo-gamer{display:flex;align-items:center;gap:10px}
+.logo-icon{width:38px;height:38px;background:linear-gradient(180deg,#A8D5BA,#7FBF9A);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#1E3A2A;font-weight:900;font-size:18px;box-shadow:0 3px 0 #6AAE8A}
+.logo-text{line-height:1}
+.logo-text b{font-size:20px;letter-spacing:1px;color:#2D4A32;font-family:'Courier New',monospace}
+.logo-text small{display:block;font-size:9px;letter-spacing:2px;color:#6AAE8A;font-weight:900}
+.live-dot{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #A8CDB0;color:#4A7A5A;font-size:10px;font-weight:900;letter-spacing:1px;padding:6px 10px;border-radius:20px}
+.live-dot i{width:7px;height:7px;background:#7FBF9A;border-radius:50%;display:inline-block;animation:kedip 1s infinite}
+@keyframes kedip{0%,100%{opacity:1}50%{opacity:.3}}
+.nav-link{display:flex;gap:18px;font-size:12px;font-weight:800;color:#4A5A4E}.nav-link a:hover{color:#2D4A32}
+.btn-nav{background:linear-gradient(180deg,#A8D5BA,#7FBF9A);color:#1E3A2A;padding:10px 14px;border-radius:10px;font-weight:900;font-size:12px;box-shadow:0 3px 0 #6AAE8A}
+.hero{min-height:100vh;padding:110px 18px 60px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;width:100%;max-width:100%;background:linear-gradient(180deg,#EAF6EC,#F6F9F8 60%,#FFF8EE)}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(127,191,154,.15) 0%,transparent 55%);z-index:0}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;z-index:0;pointer-events:none}
+.orb1{width:220px;height:220px;background:#C8E6D0;top:2%;left:0;animation:orb1 10s ease-in-out infinite}
+.orb2{width:180px;height:180px;background:#FDE68A;bottom:10%;right:0;animation:orb2 12s ease-in-out infinite;opacity:.25}
+@keyframes orb1{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+@keyframes orb2{0%,100%{transform:translateY(0)}50%{transform:translateY(15px)}}
+.gelembung{position:absolute;border-radius:50%;border:2px solid rgba(127,191,154,.2);z-index:0;animation:naik 9s linear infinite;pointer-events:none}
+.gelembung:nth-child(1){width:26px;height:26px;left:12%;bottom:-30px}
+.gelembung:nth-child(2){width:16px;height:16px;left:28%;bottom:-30px;animation-delay:2s}
+.gelembung:nth-child(3){width:32px;height:32px;left:70%;bottom:-30px;animation-delay:1s}
+.gelembung:nth-child(4){width:18px;height:18px;left:85%;bottom:-30px;animation-delay:3s}
+@keyframes naik{0%{transform:translateY(0);opacity:0}10%{opacity:.6}90%{opacity:.6}100%{transform:translateY(-100vh);opacity:0}}
+.foto-wrap{position:relative;z-index:2;perspective:900px;padding:28px;display:flex;justify-content:center;align-items:center;max-width:100%}
+.foto-glow{position:absolute;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,rgba(127,191,154,.45) 0%,transparent 70%);animation:glowNapas 3s ease-in-out infinite;z-index:0}
+@keyframes glowNapas{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.15);opacity:1}}
+.foto-ring1{position:absolute;width:215px;height:215px;border-radius:50%;border:3px dashed #7FBF9A;animation:puterRing 12s linear infinite;z-index:1}
+@keyframes puterRing{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+.foto-ring2{position:absolute;width:240px;height:240px;border-radius:50%;border:2px dotted #A8D5BA;animation:puterRingBalik 18s linear infinite;z-index:1}
+@keyframes puterRingBalik{0%{transform:rotate(360deg)}100%{transform:rotate(0deg)}}
+.foto-orbit{position:absolute;width:240px;height:240px;animation:puterRing 10s linear infinite;z-index:2;pointer-events:none}
+.foto-orbit i{position:absolute;width:14px;height:14px;border-radius:50%;display:block;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.foto-orbit i:nth-child(1){top:-7px;left:50%;background:#7FBF9A}
+.foto-orbit i:nth-child(2){bottom:-7px;left:50%;background:#FBBF24}
+.foto-orbit i:nth-child(3){left:-7px;top:50%;background:#2D4A32}
+.foto-orbit i:nth-child(4){right:-7px;top:50%;background:#fff;border:2px solid #7FBF9A}
+.foto-3d{width:168px;height:168px;position:relative;transform-style:preserve-3d;animation:puter3d 12s linear infinite;cursor:pointer;z-index:3}
+.foto-3d:hover{animation-play-state:paused}
+@keyframes puter3d{0%{transform:rotateY(0deg)}25%{transform:rotateY(15deg)}50%{transform:rotateY(0deg)}75%{transform:rotateY(-15deg)}100%{transform:rotateY(0deg)}}
+.foto{width:168px;height:168px;border-radius:50%;border:4px solid #fff;object-fit:cover;object-position:top;box-shadow:0 20px 30px rgba(0,0,0,.15),0 0 0 6px #EAF6EC,0 0 30px rgba(127,191,154,.5);display:block;background:#EAF6EC;position:relative;z-index:3}
+.foto-badge{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);background:#2D4A32;color:#fff;font-size:10px;padding:6px 12px;border-radius:20px;font-weight:900;white-space:nowrap;z-index:5;box-shadow:0 4px 0 #1E3A2A;animation:badgeLoncat 2s ease-in-out infinite}
+@keyframes badgeLoncat{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-4px)}}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #DDEEDD;padding:8px 16px;border-radius:30px;font-size:12px;font-weight:800;color:#6B7280;margin-top:10px;position:relative;z-index:2;max-width:95%}
+.pill i{width:8px;height:8px;background:#7FBF9A;border-radius:50%;display:inline-block}
+.hero h1{font-size:clamp(44px,9vw,64px);line-height:1.15;margin-top:18px;color:#2D4A32;max-width:720px;position:relative;z-index:2;width:100%;font-weight:900;letter-spacing:-1px}
+.nama-loncat{display:inline-block}
+.huruf{display:inline-block;cursor:pointer;transition:transform .2s ease, color .2s ease, text-shadow .2s ease;will-change:transform;color:#2D4A32;text-shadow:0 1px 0 #FFFFFF,0 2px 0 #DDEEDD,0 3px 0 #A8D5BA,0 4px 0 #7FBF9A,0 5px 0 #5A9A7A,0 7px 10px rgba(0,0,0,.12),0 12px 18px rgba(0,0,0,.08)}
+.huruf.dekat{transform:translateY(-5px);color:#1E3A2A;text-shadow:0 1px 0 #FFFFFF,0 2px 0 #DDEEDD,0 3px 0 #A8D5BA,0 4px 0 #7FBF9A,0 5px 0 #5A9A7A,0 6px 0 #3E6B4F,0 10px 14px rgba(0,0,0,.15),0 16px 22px rgba(0,0,0,.10)}
+.huruf.loncat{animation:loncatHuruf .65s ease}
+@keyframes loncatHuruf{0%{transform:translateY(0) scale(1,1)}25%{transform:translateY(-24px) scale(.92,1.08) rotate(-2deg)}45%{transform:translateY(0) scale(1.08,.92) rotate(1deg)}65%{transform:translateY(-11px) scale(.96,1.04)}85%{transform:translateY(0) scale(1.02,.98)}100%{transform:translateY(0) scale(1,1)}}
+.hero h1 .sub-judul{color:#5A9A7A;display:inline-block;font-size:clamp(30px,6vw,44px)}
+.hero h1 i{font-style:normal;color:#C08A6D;font-size:clamp(28px,5.5vw,40px)}
+.hero-sub{max-width:640px;color:#6B7280;margin-top:14px;font-size:15px;position:relative;z-index:2}
+.budget-banner{background:#2D4A32;color:#fff;padding:12px 18px;border-radius:14px;font-weight:900;font-size:14px;position:relative;z-index:2;margin-top:16px;box-shadow:0 6px 0 #1E3A2A;animation:bannerGoyang 3s ease-in-out infinite;max-width:95%}
+@keyframes bannerGoyang{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.budget-banner span{color:#A8D5BA}
+.badge-hero{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px;position:relative;z-index:2;max-width:100%}.badge-hero span{background:#fff;border:1px solid #E2EFEA;padding:7px 13px;border-radius:20px;font-size:12px;font-weight:700;color:#5B6475}
+.btn{padding:14px 20px;border-radius:14px;font-weight:800;font-size:14px}
+.btn-utama{background:#2D4A32;color:#fff;box-shadow:0 6px 0 #1E3A2A}
+.btn-soft{background:#fff;color:#2D3443;border:1px solid #E2EFEA}
+.btn-wa{background:linear-gradient(180deg,#A8D5BA,#7FBF9A);color:#1E3A2A;position:relative;overflow:hidden;box-shadow:0 5px 0 #6AAE8A;animation:waGoyang 2.5s ease-in-out infinite}
+@keyframes waGoyang{0%,100%{transform:translateY(0) rotate(0deg)}25%{transform:translateY(-3px) rotate(-1deg)}75%{transform:translateY(-3px) rotate(1deg)}}
+.btn-wa::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);animation:kilauWA 2.8s ease-in-out infinite}
+@keyframes kilauWA{0%{left:-100%}60%,100%{left:150%}}
+section{max-width:1000px;margin:0 auto;padding:55px 18px;position:relative;width:100%;overflow:hidden}
+.kicker{font-size:12px;font-weight:900;letter-spacing:2px;color:#5A9A7A;text-align:center}
+h2{font-size:30px;line-height:1.35;color:#2D4A32;margin:6px 0 8px;text-align:center}h2 span{color:#5A9A7A}
+.sub{color:#8A91A3;font-size:14px;text-align:center;max-width:640px;margin:0 auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;width:100%}
+@media(max-width:720px){.grid,.grid3{grid-template-columns:1fr}.nav-link{display:none}.live-dot{display:none}.hero h1{font-size:clamp(40px,11vw,52px)}}
+.card{background:#fff;border:1px solid #EEF0F6;border-radius:20px;padding:20px;box-shadow:0 10px 20px rgba(0,0,0,.05);width:100%;max-width:100%;overflow:hidden}
+.card-mint{background:#EFFAF5}.card-peach{background:#FFFBEB}
+.code-box{background:#0F172A;color:#E2E8F0;border-radius:16px;padding:16px;font-family:'Courier New',monospace;font-size:13px;line-height:1.75;overflow-x:auto;max-width:100%}
+.code-box span.p{color:#F9A8D4}.code-box span.b{color:#93C5FD}.code-box span.g{color:#6EE7B7}.code-box span.y{color:#FDE68A}.code-box span.c{color:#94A3B8}
+.skill-bar{height:10px;background:#EEF0F6;border-radius:20px;margin-top:10px;overflow:hidden}.skill-bar i{display:block;height:100%;border-radius:20px;width:0;transition:width 1.3s ease}
+.skill-bar.show i{width:var(--w)}
+.proj-top{height:200px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;color:#fff;background:linear-gradient(135deg,#7FBF9A,#5A9A7A);width:100%}
+.proj-top b{font-size:30px}.proj-top span{font-size:11px;margin-top:10px;font-weight:800}
+.proj-tag{display:inline-block;background:#EAF6EC;color:#2D4A32;padding:4px 11px;border-radius:20px;font-size:11px;font-weight:800;margin-top:12px}
+.proj-tag-soon{display:inline-block;background:#FEF3C7;color:#92400E;padding:4px 11px;border-radius:20px;font-size:11px;font-weight:900;margin-top:12px}
+.step-num{width:38px;height:38px;border-radius:12px;background:#EAF6EC;color:#2D4A32;display:flex;align-items:center;justify-content:center;font-weight:900}
+.harga-box{background:#2D4A32;color:#fff;border-radius:20px;padding:24px;text-align:center;box-shadow:0 8px 0 #1E3A2A;width:100%}
+input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #E2EFEA;background:#F6F9F8;font-size:14px;max-width:100%}label{font-size:12px;font-weight:800;color:#8A91A3;display:block;margin-top:12px}
+.toast{position:fixed;bottom:20px;left:14px;right:14px;background:#2D4A32;color:#fff;padding:13px;border-radius:14px;font-weight:800;z-index:999;display:none;text-align:center;max-width:calc(100% - 28px)}
+footer{text-align:center;padding:30px 16px;color:#94A3B8;border-top:1px solid #E2EFEA;font-size:13px;width:100%;overflow:hidden}
+.kubus{width:44px;height:44px;position:relative;transform-style:preserve-3d;animation:putarKubus 8s linear infinite;margin:0 auto}
+.kubus div{position:absolute;width:44px;height:44px;background:#7FBF9A;border:2px solid #fff;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:16px}
+.kubus div:nth-child(2){transform:rotateY(90deg) translateZ(22px);background:#A8D5BA;color:#1E3A2A}
+.kubus div:nth-child(3){transform:rotateY(180deg) translateZ(22px)}
+.kubus div:nth-child(4){transform:rotateY(-90deg) translateZ(22px);background:#5A9A7A}
+.kubus div:nth-child(5){transform:rotateX(90deg) translateZ(22px)}
+.kubus div:nth-child(6){transform:rotateX(-90deg) translateZ(22px)}
+.kubus div:nth-child(1){transform:translateZ(22px)}
+@keyframes putarKubus{0%{transform:rotateX(0) rotateY(0)}100%{transform:rotateX(360deg) rotateY(360deg)}}
+.foto-kontak{width:140px;height:140px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 0 0 4px #EAF6EC,0 10px 20px rgba(0,0,0,.15);display:block;margin:0 auto;animation:puterKontak 10s ease-in-out infinite}
+@keyframes puterKontak{0%{transform:rotateY(0deg)}25%{transform:rotateY(12deg)}50%{transform:rotateY(0deg)}75%{transform:rotateY(-12deg)}100%{transform:rotateY(0deg)}}
+.hint-putar{font-size:11px;color:#94A3B8;margin-top:10px;text-align:center;position:relative;z-index:2}
+.demo-kasir{background:#fff;border:2px solid #A8D5BA;border-radius:24px;overflow:hidden;box-shadow:0 16px 30px rgba(0,0,0,.08);margin-top:20px;width:100%;max-width:100%}
+.demo-head{background:#2D4A32;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.demo-head b{font-size:14px}
+.demo-head span{background:#A8D5BA;color:#1E3A2A;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:900}
+.demo-body{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;padding:18px;width:100%}
+@media(max-width:720px){.demo-body{grid-template-columns:1fr}}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;width:100%}
+@media(max-width:480px){.menu-grid{grid-template-columns:1fr 1fr}}
+.menu-item{background:#F6F9F8;border:2px solid #E2EFEA;border-radius:14px;padding:12px 6px;text-align:center;cursor:pointer;width:100%}
+.menu-item:hover{border-color:#7FBF9A;background:#EFFAF5}
+.menu-item:active{transform:scale(.94)}
+.menu-item span{font-size:24px;display:block}
+.menu-item b{font-size:12px;display:block;margin-top:2px;color:#2D4A32}
+.menu-item small{font-size:11px;color:#6B7280}
+.struk-box{background:#FFFBEB;border:1px dashed #D6D3D1;border-radius:14px;padding:14px;width:100%}
+.struk-row{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;color:#475569}
+.struk-total{display:flex;justify-content:space-between;border-top:2px solid #2D4A32;padding-top:8px;margin-top:8px;font-weight:900;color:#2D4A32}
+.laporan{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px;width:100%}
+.laporan div{background:#fff;border:1px solid #E2EFEA;border-radius:12px;padding:10px;text-align:center}
+.laporan b{display:block;font-size:15px;color:#2D4A32}
+.laporan span{font-size:10px;font-weight:800;letter-spacing:1px;color:#8A91A3}
+.laporan div.untung{background:#EFFAF5;border-color:#A8D5BA}
+
+/* === STRUK MUNCUL DI LAYAR - KAYAK PRINTER === */
+.struk-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:300;display:none;align-items:flex-start;justify-content:center;padding:20px 16px;overflow-y:auto}
+.struk-bg.buka{display:flex}
+.printer{width:100%;max-width:340px;text-align:center}
+.printer-top{background:#2D4A32;color:#fff;padding:10px;border-radius:12px 12px 0 0;font-size:12px;font-weight:900;letter-spacing:1px}
+.struk-kertas{background:#fff;color:#1F2937;padding:20px 18px 8px;font-family:'Courier New',monospace;font-size:13px;line-height:1.6;box-shadow:0 20px 40px rgba(0,0,0,.35);animation:strukKeluar .7s ease;transform-origin:top center}
+@keyframes strukKeluar{0%{transform:scaleY(0);opacity:0}60%{transform:scaleY(1.05);opacity:1}100%{transform:scaleY(1);opacity:1}}
+.struk-kertas .toko{text-align:center}
+.struk-kertas .toko b{font-size:16px}
+.struk-kertas .garis{border-top:1px dashed #9CA3AF;margin:10px 0}
+.struk-kertas .row{display:flex;justify-content:space-between}
+.struk-kertas .row-total{display:flex;justify-content:space-between;font-weight:900;font-size:15px;border-top:2px solid #1F2937;border-bottom:2px solid #1F2937;padding:6px 0;margin-top:8px}
+.struk-kertas .laporan-mini{background:#EFFAF5;border:1px dashed #7FBF9A;border-radius:10px;padding:10px;margin-top:10px;font-family:'Segoe UI',sans-serif}
+.struk-kertas .laporan-mini div{display:flex;justify-content:space-between;font-size:12px;padding:2px 0}
+.struk-kertas .laporan-mini b{color:#2D4A32}
+.zigzag{height:12px;background:linear-gradient(-45deg,transparent 8px,#fff 0),linear-gradient(45deg,transparent 8px,#fff 0);background-size:16px 16px;background-position:0 0;transform:rotate(180deg)}
+.struk-btn{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+</style>
+</head>
+<body>
+<nav><div class="logo-gamer"><div class="logo-icon">R</div><div class="logo-text"><b>RUSLI.NSR</b><small>GAMERS - BANTU UMKM</small></div></div><div class="nav-link"><a href="#demo">DEMO KASIR</a><a href="#about">TENTANG</a><a href="#umkm">BUAT UMKM</a><a href="#skills">SKILL</a><a href="#projects">KARYA</a><a href="#video">VIDEO</a><a href="#contact">KONTAK</a></div><div style="display:flex;gap:8px;align-items:center"><span class="live-dot"><i></i> LIVE</span><button class="btn-nav" onclick="bukaWA()">CHAT WA</button></div></nav>
+
+<div class="hero">
+<div class="orb orb1"></div><div class="orb orb2"></div>
+<div class="gelembung"></div><div class="gelembung"></div><div class="gelembung"></div><div class="gelembung"></div>
+<div class="foto-wrap">
+<div class="foto-glow"></div>
+<div class="foto-ring1"></div>
+<div class="foto-ring2"></div>
+<div class="foto-orbit"><i></i><i></i><i></i><i></i></div>
+<div class="foto-3d" onclick="puterFull(this)"><img src="foto.jpg" alt="Rusli Nasrullah" class="foto" onerror="this.style.display='none'"></div>
+<div class="foto-badge">RUSLI - ONLINE</div>
+</div>
+<div class="hint-putar">✨Arahkan kursor, hurufnya loncat! ✨</div>
+<div class="pill"><i></i> SMK MULTIMEDIA - SUKA BELAJAR HAL BARU</div>
+<h1><span class="nama-loncat" id="namaLoncat"></span><br><span class="sub-judul">Aplikasi Kasir</span> <i>untuk UMKM Pemula</i></h1>
+<p class="hero-sub">Gue bantu UMKM pemula bikin aplikasi kasir biar gak bingung lagi hitung HPP setelah tutup toko. Omset, modal, untung langsung keliatan.</p>
+<div class="budget-banner">🤝 TENANG PARA UMKM, GUE BANTU! <span>JANGAN PIKIRIN BUDGET!</span> 🤝</div>
+<div class="badge-hero"><span>EDITING VIDEO</span><span>DESAIN</span><span>WEB DESIGN</span><span>APLIKASI KASIR</span><span>UNDANGAN DIGITAL - SOON</span><span>SUKA BELAJAR</span></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px;position:relative;z-index:2"><button class="btn btn-utama" onclick="document.getElementById('demo').scrollIntoView({behavior:'smooth'})">🛒 COBA DEMO KASIR ↓</button><button class="btn btn-wa" onclick="bukaWA()">💬 CHAT WA - KONSULTASI GRATIS</button></div>
+</div>
+
+<section id="demo" style="padding-top:10px">
+<div class="reveal" style="text-align:center">
+<div class="kicker">COBA LANGSUNG - GAK PERLU DOWNLOAD</div>
+<h2>Coba Demo Kasir Gue, <span>Klik Menu-nya!</span></h2>
+<p class="sub">Klik menu, struk jalan, terus pencet BAYAR - struknya muncul di layar kayak baru di-print!</p>
+</div>
+<div class="demo-kasir reveal-zoom">
+<div class="demo-head"><b>🛒 POS - KASIR RUSLI.NSR</b><span>LIVE DEMO - UMKM</span></div>
+<div class="demo-body">
+<div>
+<div style="font-size:11px;font-weight:900;letter-spacing:1px;color:#8A91A3">KLIK MENU BUAT JUALAN:</div>
+<div class="menu-grid" style="margin-top:10px">
+<button class="menu-item" onclick="tambahKasir('Kopi Susu',15000,8000)"><span>☕</span><b>Kopi Susu</b><small>Jual Rp 15.000<br>HPP Rp 8.000</small></button>
+<button class="menu-item" onclick="tambahKasir('Nasi Goreng',20000,11000)"><span>🍛</span><b>Nasi Goreng</b><small>Jual Rp 20.000<br>HPP Rp 11.000</small></button>
+<button class="menu-item" onclick="tambahKasir('Mie Goreng',18000,9000)"><span>🍜</span><b>Mie Goreng</b><small>Jual Rp 18.000<br>HPP Rp 9.000</small></button>
+<button class="menu-item" onclick="tambahKasir('Es Teh',5000,2000)"><span>🧋</span><b>Es Teh</b><small>Jual Rp 5.000<br>HPP Rp 2.000</small></button>
+<button class="menu-item" onclick="tambahKasir('Roti Bakar',12000,6000)"><span>🍞</span><b>Roti Bakar</b><small>Jual Rp 12.000<br>HPP Rp 6.000</small></button>
+<button class="menu-item" onclick="tambahKasir('Ayam Geprek',22000,12000)"><span>🍗</span><b>Ayam Geprek</b><small>Jual Rp 22.000<br>HPP Rp 12.000</small></button>
+</div>
+<label style="margin-top:12px">UANG PEMBELI (BUAT HITUNG KEMBALIAN)</label>
+<input id="uangBayar" type="number" placeholder="Contoh: 50000" oninput="updateKasir()">
+<div id="kembalianText" style="font-size:13px;font-weight:800;color:#2D4A32;margin-top:6px">Kembalian: Rp 0</div>
+</div>
+<div>
+<div class="struk-box">
+<div style="text-align:center;font-weight:900;font-size:12px;letter-spacing:1px;color:#2D4A32">STRUK SEMENTARA</div>
+<div id="strukIsi" style="margin-top:8px"><div style="text-align:center;color:#94A3B8;font-size:13px;padding:14px">Belum ada barang.<br>Klik menu di kiri bro!</div></div>
+<div class="struk-total"><span>TOTAL</span><span id="totalText">Rp 0</span></div>
+</div>
+<div class="laporan">
+<div><span>OMSET</span><b id="omsetText">Rp 0</b></div>
+<div><span>MODAL / HPP</span><b id="hppText">Rp 0</b></div>
+<div class="untung"><span>UNTUNG</span><b id="untungText">Rp 0</b></div>
+</div>
+<button class="btn btn-utama" style="width:100%;margin-top:12px" onclick="bayarKasir()">🖨️ BAYAR & PRINT STRUK →</button>
+<button class="btn btn-soft" style="width:100%;margin-top:8px" onclick="resetKasir()">Reset Struk</button>
+<p style="font-size:11px;color:#8A91A3;text-align:center;margin-top:8px">Pencet BAYAR, struknya keluar di layar kayak printer beneran!</p>
+</div>
+</div>
+</div>
+<div style="text-align:center;margin-top:14px"><button class="btn btn-wa" onclick="bukaWA()">MAU YANG FULL KAYAK GINI? CHAT GUE →</button></div>
+</section>
+
+<section id="about"><div class="reveal" style="text-align:center"><div class="kubus"><div>R</div><div>K</div><div>A</div><div>S</div><div>I</div><div>R</div></div><div class="kicker" style="margin-top:16px">TENTANG GUE - ALA PROGAMER</div><h2>Kenalan dulu, <span>gue Rusli.</span></h2><p class="sub">Bukan yang paling pro, tapi yang paling niat belajar.</p></div><div class="grid" style="margin-top:16px"><div class="card reveal-left"><h3>👋 Halo, gue Rusli Nasrullah</h3><p style="color:#6B7280;margin-top:10px;font-size:14px">Background gue <b>SMK Multimedia.</b> Gue gak pro dalam IT, gue jujur aja. Tapi gue suka banget belajar hal baru dan <b>follow the trend jaman.</b></p><div style="margin-top:14px;background:#EFFAF5;border-radius:12px;padding:12px;border:1px dashed #7FBF9A"><b>🔥 Misi gue:</b><br><span style="color:#6B7280;font-size:13px">Tenang para UMKM, gue bantu! Jangan pikirin budget!</span></div></div><div class="card reveal-right" style="padding:0;overflow:hidden;background:#0F172A"><div style="padding:16px"><div style="display:flex;gap:6px;margin-bottom:12px"><i style="width:11px;height:11px;border-radius:50%;background:#FCA5A5;display:block"></i><i style="width:11px;height:11px;border-radius:50%;background:#FDE68A;display:block"></i><i style="width:11px;height:11px;border-radius:50%;background:#6EE7B7;display:block"></i><span style="color:#CBD5E1;font-size:11px;margin-left:8px">rusli@progamer: ~/kenalan</span></div><div class="code-box"><span class="c"># kenalan ala progamer 💻🎮</span><br><span class="p">const</span> <span class="b">rusli</span> = {<br>&nbsp;&nbsp;nama: <span class="g">"Rusli Nasrullah"</span>,<br>&nbsp;&nbsp;misi: <span class="g">"bantu UMKM pemula"</span><br>};<br><br><span class="p">if</span> (umkm.budget === <span class="y">0</span>) {<br>&nbsp;&nbsp;<span class="p">console.log</span>(<span class="g">"TENANG, GUE BANTU! JANGAN PIKIRIN BUDGET!"</span>);<br>}</div></div></div></div></section>
+<section id="umkm" style="background:#EFFAF5"><div class="reveal-zoom" style="text-align:center"><div class="kicker">BUAT UMKM PEMULA</div><h2>Habis tutup toko, <span>masih bingung hitung HPP?</span></h2></div><div class="grid3" style="margin-top:16px"><div class="card card-peach reveal"><b>01 / MASALAH</b><h3>Masalahnya</h3><p style="color:#6B7280;font-size:14px">Udah capek jualan seharian, malemnya masih harus ngitung manual.</p></div><div class="card card-mint reveal"><b>02 / SOLUSI</b><h3>Solusi Dari Gue</h3><p style="color:#6B7280;font-size:14px">Gue bikinin aplikasi kasir yang simpel. HPP kehitung otomatis.</p></div><div class="card card-mint reveal"><b>03 / HASIL</b><h3>Hasilnya</h3><p style="color:#6B7280;font-size:14px">Lu tau persis omset, modal, untung bersih hari ini.</p></div></div></section>
+<section id="skills"><div class="reveal" style="text-align:center"><div class="kicker">SKILL GUE - PROGAMER STATS</div><h2>Gue masih belajar, <span>tapi ini yang udah gue bisa.</span></h2></div><div class="grid" style="margin-top:16px"><div class="card reveal-left"><b>🎬 EDITING VIDEO - 80%</b><div class="skill-bar"><i style="--w:80%;background:#7FBF9A"></i></div></div><div class="card reveal-right"><b>🎨 DESAIN - 85%</b><div class="skill-bar"><i style="--w:85%;background:#A8D5BA"></i></div></div><div class="card reveal-left"><b>💻 WEB DESIGN - 70%</b><div class="skill-bar"><i style="--w:70%;background:#7FBF9A"></i></div></div><div class="card reveal-right card-mint"><b>🎮 STATUS: PEKERJA + LEARNING MODE</b></div></div></section>
+<section id="projects" style="background:#FFF8EE"><div class="reveal-zoom" style="text-align:center"><div class="kicker">PORTOFOLIO GUE</div><h2>Karya gue, <span>yang lagi gue fokusin.</span></h2></div><div class="grid" style="margin-top:16px"><div class="card reveal-left" style="padding:0;overflow:hidden"><div class="proj-top"><b>APLIKASI KASIR</b><span>KASIR - HPP - LAPORAN</span></div><div style="padding:18px"><span class="proj-tag">LIVE - BISA DIPESAN</span><h3>Aplikasi Kasir UMKM</h3><p style="color:#6B7280;font-size:13px">Buat UMKM pemula yang capek ngitung manual. Cobain demonya di atas!</p><button class="btn btn-wa" style="width:100%;margin-top:12px" onclick="document.getElementById('demo').scrollIntoView({behavior:'smooth'})">COBA DEMO KASIR ↓</button><button class="btn btn-utama" style="width:100%;margin-top:8px" onclick="bukaWA()">PESAN KASIR - CHAT WA</button></div></div><div class="card reveal-right" style="padding:0;overflow:hidden"><div class="proj-top" style="background:linear-gradient(135deg,#9AA5A0,#6B7A70)"><b>UNDANGAN DIGITAL</b><span>NIKAH - ULTAH - ACARA</span><span style="background:#FEF3C7;color:#92400E;padding:6px 12px;border-radius:20px;font-size:11px;margin-top:12px">⏳ COMING SOON</span></div><div style="padding:18px"><span class="proj-tag-soon">⏳ COMING SOON</span><h3>Undangan Digital</h3><p style="color:#6B7280;font-size:13px">Lagi gue siapin!</p><button class="btn btn-soft" style="width:100%;margin-top:12px" onclick="bukaWAUndangan()">🔔 KABARIN GUE KALO UDAH RILIS</button></div></div></div></section>
+<section id="video"><div class="reveal" style="text-align:center"><div class="kicker">VIDEO PORTOFOLIO</div><h2>Liat langsung, <span>cara kerja aplikasi gue.</span></h2></div><div class="grid" style="margin-top:16px"><div class="card reveal-left" style="padding:0;overflow:hidden"><div style="background:#000"><video controls preload="metadata" poster="foto.jpg" style="width:100%;display:block"><source src="video1.mp4" type="video/mp4">Video 1 gak bisa diputar.</video></div><div style="padding:16px"><span class="proj-tag">VIDEO 1</span><h3>Contoh Aplikasi Kasir</h3></div></div><div class="card reveal-right" style="padding:0;overflow:hidden"><div style="background:#000"><video controls preload="metadata" poster="foto.jpg" style="width:100%;display:block"><source src="video2.mp4" type="video/mp4">Video 2 gak bisa diputar.</video></div><div style="padding:16px"><span class="proj-tag">VIDEO 2</span><h3>Contoh Aplikasi Kasir</h3></div></div></div></section>
+<section><div class="reveal" style="text-align:center"><div class="kicker">CARA KERJA SAMA GUE</div><h2>Gampang, <span>gak ribet.</span></h2></div><div class="grid3" style="margin-top:16px"><div class="card reveal"><div class="step-num">1</div><h3>Chat Gue</h3><p style="color:#6B7280;font-size:14px">Ceritain usaha lu apa. Jangan pikirin budget!</p></div><div class="card reveal"><div class="step-num">2</div><h3>Gue Bikinin</h3><p style="color:#6B7280;font-size:14px">Gue bikinin sesuai kebutuhan + budget lu.</p></div><div class="card reveal"><div class="step-num">3</div><h3>Lu Tinggal Pake</h3><p style="color:#6B7280;font-size:14px">Lu tinggal buka di HP, beres!</p></div></div></section>
+<section id="contact"><div class="reveal" style="text-align:center"><div class="kicker">KONTAK GUE</div><h2>Yuk ngobrol, <span>gratis kok.</span></h2></div><div class="grid" style="margin-top:16px"><div class="card reveal-left" style="text-align:center"><img src="foto.jpg" class="foto-kontak" onerror="this.style.display='none'"><h3 style="margin-top:12px">Rusli Nasrullah</h3><p style="color:#6B7280;font-size:13px">SMK Multimedia - ProGamer - Bantu UMKM Pemula</p><button class="btn btn-wa" onclick="bukaWA()">CHAT WA</button> <button class="btn btn-soft" onclick="bukaIG()">INSTAGRAM</button></div><div class="card reveal-right"><label>NOMOR WA GUE</label><input value="0896-2791-8099" readonly onclick="this.select()"><label>EMAIL GUE</label><input value="ruslinsrllh@gmail.com" readonly onclick="this.select()"><label>INSTAGRAM GUE</label><input value="@rusli.nsr" readonly onclick="this.select()"><button class="btn btn-wa" style="width:100%;margin-top:14px" onclick="bukaWA()">CHAT SEKARANG - GUE FAST RESPON</button></div></div></section>
+<section style="padding-top:0"><div class="harga-box reveal-zoom"><h3>🤝 TENANG PARA UMKM, GUE BANTU!</h3><p style="color:#A8D5BA;font-weight:900">JANGAN PIKIRIN BUDGET!</p><p style="color:#CBD5E1;font-size:14px;margin-top:8px">Ceritain dulu usaha lu, urusan budget kita obrolin santai.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px"><button class="btn btn-wa" onclick="bukaWA()">💬 GAS CHAT WA - GRATIS!</button><button class="btn btn-utama" onclick="bukaWAUndangan()">KABARIN UNDANGAN DIGITAL</button></div></div></section>
+<footer>2026 RUSLI.NSR | SMK Multimedia - ProGamer - Aplikasi Kasir - Undangan Digital (Soon) | IG: @rusli.nsr - WA: 0896-2791-8099</footer>
+
+<!-- === POPUP STRUK - MUNCUL DI LAYAR === -->
+<div class="struk-bg" id="strukBg" onclick="if(event.target===this) tutupStruk()">
+<div class="printer">
+<div class="printer-top">🖨️ PRINTER - STRUK KELUAR...</div>
+<div class="struk-kertas" id="strukKertas">
+<div class="toko"><b>TOKO UMKM - RUSLI.NSR</b><br><span style="font-size:11px">Jl. Usaha Pemula No. 1, Jakarta<br>IG: @rusli.nsr | WA: 0896-2791-8099</span></div>
+<div class="garis"></div>
+<div style="display:flex;justify-content:space-between;font-size:11px"><span id="strukTanggal">Tanggal</span><span id="strukNo">No: 001</span></div>
+<div class="garis"></div>
+<div id="strukBarang"></div>
+<div class="row-total"><span>TOTAL</span><span id="strukTotal">Rp 0</span></div>
+<div style="margin-top:8px">
+<div class="row"><span>Uang Bayar</span><span id="strukBayar">Rp 0</span></div>
+<div class="row"><span>Kembalian</span><span id="strukKembali">Rp 0</span></div>
+</div>
+<div class="laporan-mini">
+<div><span>Omset Hari Ini</span><b id="strukOmset">Rp 0</b></div>
+<div><span>Modal / HPP</span><b id="strukHpp">Rp 0</b></div>
+<div><span>Untung Bersih</span><b id="strukUntung" style="color:#15803D">Rp 0</b></div>
+</div>
+<div style="text-align:center;margin-top:10px;font-size:11px">*** TERIMA KASIH ***<br>Semoga usaha lu makin rame!<br>- Rusli.NSR -</div>
+</div>
+<div class="zigzag"></div>
+<div class="struk-btn">
+<button class="btn btn-utama" onclick="tutupStruk()">✅ TUTUP & TRANSAKSI BARU</button>
+<button class="btn btn-wa" onclick="pesanStrukWA()">💬 PESAN KASIR KAYAK GINI - WA</button>
+</div>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+var WA_NUMBER='6289627918099';
+var observer=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');var bar=e.target.querySelector&&e.target.querySelector('.skill-bar');if(bar)bar.classList.add('show');}else{e.target.classList.remove('show');var bar2=e.target.querySelector&&e.target.querySelector('.skill-bar');if(bar2)bar2.classList.remove('show');}});},{threshold:0.1});
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-zoom, .skill-bar').forEach(function(el){observer.observe(el);});
+function toast(t){var x=document.getElementById('toast');x.innerText=t;x.style.display='block';setTimeout(function(){x.style.display='none'},2600);}
+function puterFull(el){el.style.animation='none';el.offsetHeight;el.style.transition='transform .8s ease';el.style.transform='rotateY(360deg)';setTimeout(function(){el.style.transform='';el.style.animation='';},850);toast('Foto muter 360°!');}
+function bukaWA(){var t='Halo Rusli! Gue UMKM pemula, tenang aja gue mau konsultasi. Gue denger kata lu jangan pikirin budget, bener kan? Gue mau bikin aplikasi kasir!';window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(t),'_blank');}
+function bukaWAUndangan(){var t='Halo Rusli! Kabarin gue ya kalo Undangan Digital-nya udah rilis! Gue mau pesan!';window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(t),'_blank');}
+function bukaIG(){window.open('https://instagram.com/rusli.nsr','_blank');}
+(function(){
+var wrap=document.getElementById('namaLoncat');
+var nama='Rusli Nasrullah';
+nama.split('').forEach(function(h){
+var s=document.createElement('span');
+s.className='huruf';
+s.innerHTML=(h===' ')?'&nbsp;':h;
+wrap.appendChild(s);
+});
+var hurufEls=document.querySelectorAll('.huruf');
+function loncat(el){
+el.classList.remove('loncat');void el.offsetWidth;el.classList.add('loncat');
+var idx=Array.from(hurufEls).indexOf(el);
+[1,-1].forEach(function(off){
+var t=hurufEls[idx+off];
+if(t && t.textContent.trim()!==''){setTimeout(function(){t.classList.remove('loncat');void t.offsetWidth;t.classList.add('loncat')},90)}
+});
+}
+hurufEls.forEach(function(el){
+el.addEventListener('mouseenter',function(){loncat(el)});
+el.addEventListener('click',function(){loncat(el)});
+el.addEventListener('touchstart',function(){loncat(el)},{passive:true});
+});
+document.addEventListener('mousemove',function(e){
+hurufEls.forEach(function(el){
+var r=el.getBoundingClientRect();
+var cx=r.left+r.width/2, cy=r.top+r.height/2;
+var jarak=Math.sqrt(Math.pow(e.clientX-cx,2)+Math.pow(e.clientY-cy,2));
+if(jarak<80){el.classList.add('dekat')}else{el.classList.remove('dekat')}
+});
+});
+})();
+
+// === DEMO KASIR + STRUK MUNCUL ===
+var keranjangKasir=[];
+var lastStrukText='';
+function rupiah(n){return 'Rp '+n.toLocaleString('id-ID')}
+function tambahKasir(nama,harga,hpp){
+var ada=keranjangKasir.find(function(i){return i.nama===nama});
+if(ada){ada.qty++}else{keranjangKasir.push({nama:nama,harga:harga,hpp:hpp,qty:1})}
+updateKasir();
+toast(nama+' ditambah ke struk!');
+}
+function updateKasir(){
+var box=document.getElementById('strukIsi');
+var total=0, totalHpp=0;
+if(keranjangKasir.length===0){
+box.innerHTML='<div style="text-align:center;color:#94A3B8;font-size:13px;padding:14px">Belum ada barang.<br>Klik menu di kiri bro!</div>';
+}else{
+var html='';
+keranjangKasir.forEach(function(i){
+var sub=i.harga*i.qty; total+=sub; totalHpp+=i.hpp*i.qty;
+html+='<div class="struk-row"><span>'+i.nama+' x'+i.qty+'</span><span>'+rupiah(sub)+'</span></div>';
+});
+box.innerHTML=html;
+}
+document.getElementById('totalText').textContent=rupiah(total);
+document.getElementById('omsetText').textContent=rupiah(total);
+document.getElementById('hppText').textContent=rupiah(totalHpp);
+document.getElementById('untungText').textContent=rupiah(total-totalHpp);
+var uang=parseInt(document.getElementById('uangBayar').value||0);
+var kembali=uang-total;
+document.getElementById('kembalianText').textContent='Kembalian: '+(uang>0?rupiah(Math.max(0,kembali)):'Rp 0')+(uang>0&&kembali<0?' - Uang kurang Rp '+Math.abs(kembali).toLocaleString('id-ID'):'');
+}
+function bayarKasir(){
+var totalText=document.getElementById('totalText').textContent;
+if(totalText==='Rp 0'){toast('Klik menu dulu bro, struknya masih kosong!');return}
+var uang=parseInt(document.getElementById('uangBayar').value||0);
+var total=0, totalHpp=0;
+keranjangKasir.forEach(function(i){total+=i.harga*i.qty; totalHpp+=i.hpp*i.qty});
+if(uang>0 && uang<total){toast('Uang pembeli kurang! Tambahin dulu.');return}
+if(uang===0){uang=total}
+var kembali=uang-total;
+var untung=total-totalHpp;
+// Isi struk yang muncul
+var now=new Date();
+document.getElementById('strukTanggal').textContent=now.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+' - '+now.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+document.getElementById('strukNo').textContent='No: '+String(Math.floor(Math.random()*900)+100);
+var html='';
+keranjangKasir.forEach(function(i){
+html+='<div class="row"><span>'+i.nama+' x'+i.qty+'</span><span>'+rupiah(i.harga*i.qty)+'</span></div>';
+html+='<div style="font-size:11px;color:#6B7280">'+rupiah(i.harga)+' x '+i.qty+'</div>';
+});
+document.getElementById('strukBarang').innerHTML=html;
+document.getElementById('strukTotal').textContent=rupiah(total);
+document.getElementById('strukBayar').textContent=rupiah(uang);
+document.getElementById('strukKembali').textContent=rupiah(kembali);
+document.getElementById('strukOmset').textContent=rupiah(total);
+document.getElementById('strukHpp').textContent=rupiah(totalHpp);
+document.getElementById('strukUntung').textContent=rupiah(untung);
+lastStrukText='Halo Rusli! Gue abis coba demo kasir lu.\nTotal: '+rupiah(total)+'\nUntung: '+rupiah(untung)+'\nGue mau pesen yang full dong!';
+// Munculin struk + animasi printer
+var bg=document.getElementById('strukBg');
+bg.classList.add('buka');
+var kertas=document.getElementById('strukKertas');
+kertas.style.animation='none'; void kertas.offsetWidth; kertas.style.animation='';
+}
+function tutupStruk(){
+document.getElementById('strukBg').classList.remove('buka');
+resetKasir();
+toast('Transaksi baru siap! Klik menu lagi bro.');
+}
+function pesanStrukWA(){
+bukaWA(lastStrukText || 'Halo Rusli, mau pesen aplikasi kasir kayak demo-nya!');
+}
+function resetKasir(){keranjangKasir=[];document.getElementById('uangBayar').value='';updateKasir();}
+</script>
+</body>
+</html>
